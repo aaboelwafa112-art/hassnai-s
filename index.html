@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>عيد ميلاد سعيد يا حسناء</title>
+
+  <meta
+    name="description"
+    content="هدية صغيرة صُنعت لكِ بحب"
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Music -->
+  <button id="music" class="music" aria-label="تشغيل الموسيقى">
+    ♫
+  </button>
+
+  <audio id="audio" src="music/gift-piano.mp3" loop preload="none"></audio>
+
+  <!-- Opening -->
+  <div id="opening" class="opening">
+
+    <p class="eyebrow">هدية صغيرة صُنعت لكِ وحدكِ</p>
+
+    <h1>إلى أجمل روح في حياتي...</h1>
+
+<div class="envelope">
+
+  <div class="letter-in">
+    <span>حسناء</span>
+  </div>
+
+  <div class="front"></div>
+  <div class="flap"></div>
+  <div class="seal">ح</div>
+
+</div>
+
+    <button id="openBtn" class="gold-btn">
+      افتحي الهدية
+    </button>
+
+  </div>
+
+  <!-- Main Content -->
+  <main id="main" inert>
+
+    <!-- Memories -->
+    <section class="memories">
+
+      <header class="heading">
+        <p class="eyebrow">ذكرياتنا</p>
+        <h2>لحظات لا تُنسى</h2>
+        <div class="ornament">◇</div>
+      </header>
+
+      <div class="photos">
+
+        <button class="photo tilt1" type="button">
+          <img src="photos/1.jpg" alt="صورة لنا">
+        </button>
+
+        <button class="photo tilt2" type="button">
+          <img src="photos/2.jpg" alt="صورة لنا">
+        </button>
+
+        <button class="photo tilt3" type="button">
+          <img src="photos/3.jpg" alt="صورة لنا">
+        </button>
+
+        <button class="photo tilt4" type="button">
+          <img src="photos/4.jpg" alt="صورة لنا">
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- Letter -->
+    <section class="letter-section">
+
+      <header class="heading">
+        <p class="eyebrow">رسالة</p>
+        <h2>رسالة من القلب</h2>
+        <div class="ornament">◇</div>
+      </header>
+
+      <article class="paper">
+        <p id="letterText"></p>
+      </article>
+
+      <button id="showLetter" class="text-btn">
+        اعرضي الرسالة كاملة
+      </button>
+
+    </section>
+
+    <!-- Reasons -->
+    <section class="reasons">
+
+      <header class="heading">
+        <p class="eyebrow">عشرة أسباب</p>
+        <h2>لماذا أحبكِ</h2>
+        <div class="ornament">◇</div>
+        <p>اضغطي على كل بطاقة لتكتشفي سببًا.</p>
+      </header>
+
+      <div id="cards" class="cards"></div>
+
+    </section>
+
+    <!-- Celebration -->
+    <section class="celebration">
+
+      <p class="eyebrow">عيد ميلادكِ</p>
+
+      <h2>كل عام وأنتِ بخير يا حسناء</h2>
+
+      <div class="ornament">◇</div>
+
+      <p>
+        كل عام وأنتِ أجمل ما في أيامي،
+        وكل عام وقلبي يختاركِ من جديد.
+      </p>
+
+      <button id="celebrate" class="outline">
+        احتفلي مرة أخرى
+      </button>
+
+      <div id="confetti"></div>
+
+    </section>
+
+    <!-- Final -->
+    <section class="final">
+
+      <header class="heading dark">
+        <p class="eyebrow">المفاجأة الأخيرة</p>
+        <h2>موعدنا</h2>
+        <div class="ornament">◇</div>
+      </header>
+
+      <div class="date">١٥ ديسمبر ٢٠٢٦</div>
+
+      <p id="countmsg">
+        في هذا اليوم نلتقي. أعدّ الأيام والساعات حتى أراكِ.
+      </p>
+
+      <div id="countdown" class="countdown"></div>
+
+      <div class="heart">♥</div>
+
+      <p class="closing">
+        حتى ذلك الحين، أنتِ في قلبي كل يوم.
+      </p>
+
+      <p class="from">— أحمد</p>
+
+      <button id="replay" class="outline gold-outline">
+        أعيدي فتح الهدية
+      </button>
+
+    </section>
+
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+
+    <button id="closeLight" type="button" aria-label="إغلاق">×</button>
+
+    <img id="lightImg" alt="صورة مكبرة">
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

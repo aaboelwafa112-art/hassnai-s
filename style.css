@@ -1,0 +1,716 @@
+/* =========================
+   1. Global Styles
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f7f1e7;
+  color: #54252d;
+  font-family: "Amiri", serif;
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+.date,
+.closing {
+  font-family: "Aref Ruqaa", "Amiri", serif;
+  font-weight: 400;
+}
+
+/* =========================
+   2. Opening Screen
+========================= */
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  text-align: center;
+
+  background: #3b1722;
+  color: #fff8ef;
+
+  transition: opacity 1s, transform 1s;
+}
+
+.opening.hide {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #c6a25d;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.opening h1 {
+  margin: 18px 0 0;
+  font-size: clamp(32px, 6vw, 54px);
+}
+
+/* =========================
+   Realistic Envelope
+========================= */
+
+.envelope {
+  position: relative;
+  isolation: isolate;
+
+  width: min(320px, 80vw);
+  height: 205px;
+
+  margin: 90px 0 44px;
+
+  background: #9d5364;
+  border-radius: 7px;
+  box-shadow: 0 30px 60px #0005;
+
+  perspective: 1000px;
+}
+
+
+.envelope .letter-in {
+  position: absolute;
+  z-index: 1;
+
+  left: 16px;
+  right: 16px;
+  top: 10px;
+  bottom: 8px;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding-top: 25px;
+
+  background: #fffaf0;
+  color: #702c3b;
+
+  border-radius: 3px;
+  box-shadow: 0 3px 8px #0002;
+
+  font: 30px "Aref Ruqaa";
+
+  transform: translateY(0) scale(1);
+  transition:
+    transform 1.4s cubic-bezier(.22,.8,.25,1),
+    box-shadow 1.2s ease;
+}
+
+
+.envelope .front {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+
+  background: #c47b8b;
+  border-radius: 5px;
+
+  clip-path: polygon(
+    0 0,
+    50% 58%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+
+.envelope .flap {
+  position: absolute;
+  z-index: 4;
+
+  inset: 0 0 auto;
+  height: 60%;
+
+  background: #dba0ad;
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 100%
+  );
+
+  transform-origin: top center;
+  transform: rotateX(0deg);
+
+  transition:
+    transform 0.9s cubic-bezier(.4,0,.2,1);
+}
+
+
+.envelope .seal {
+  position: absolute;
+  z-index: 5;
+
+  left: 50%;
+  top: 58%;
+
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+  background: #702c3b;
+  color: #d8b96f;
+
+  font: 22px "Aref Ruqaa";
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s ease;
+}
+
+/* =========================
+   Opening State
+========================= */
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+
+.envelope.open .seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.5);
+}
+
+
+.envelope.open .letter-in {
+  animation: letterReveal 1.8s cubic-bezier(.22,.8,.25,1) forwards;
+  animation-delay: 0.25s;
+    z-index: 6;
+}
+
+
+@keyframes letterReveal {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 3px 8px #0002;
+  }
+
+  35% {
+    transform: translateY(-25%) scale(1.01);
+  }
+
+  70% {
+    transform: translateY(-85%) scale(1.025);
+    box-shadow: 0 15px 30px #0003;
+  }
+
+  100% {
+    transform: translateY(-75%) scale(1.02);
+    box-shadow: 0 12px 25px #0002;
+  }
+}
+/* =========================
+   4. Buttons
+========================= */
+.gold-btn {
+  padding: 12px 36px;
+
+  border: 1px solid #d4b56b;
+  border-radius: 50px;
+
+  background: #d4b56b;
+  color: #35151e;
+}
+
+.outline {
+  margin-top: 18px;
+  padding: 12px 30px;
+
+  border: 1px solid #702c3b;
+  border-radius: 50px;
+
+  background: transparent;
+  color: #702c3b;
+}
+
+.gold-outline {
+  border-color: #d4b56b;
+  color: #d4b56b;
+}
+
+.text-btn {
+  display: block;
+  margin: 18px auto 0;
+
+  border: 0;
+  background: none;
+  color: #702c3b;
+
+  text-decoration: underline;
+  text-decoration-color: #c6a25d;
+  text-underline-offset: 8px;
+}
+
+/* =========================
+   5. Music Button
+========================= */
+.music {
+  position: fixed;
+  z-index: 30;
+  top: 16px;
+  left: 16px;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid #c6a25d88;
+  border-radius: 50%;
+
+  background: #fffaf0dd;
+  color: #702c3b;
+
+  font-size: 25px;
+
+  box-shadow: 0 8px 24px #3b172233;
+}
+
+/* =========================
+   6. Memories Section
+========================= */
+.memories,
+.reasons {
+  padding: 90px 22px;
+}
+
+.heading {
+  max-width: 700px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.heading h2 {
+  margin: 8px 0;
+  color: #702c3b;
+  font-size: clamp(36px, 5vw, 56px);
+}
+
+.ornament {
+  margin: 14px auto;
+  color: #c6a25d;
+  font-size: 24px;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+
+  max-width: 1050px;
+  margin: auto;
+}
+
+.photo {
+  padding: 12px 12px 18px;
+
+  border: 0;
+  background: #fffaf3;
+
+  box-shadow: 0 18px 40px -22px #3b172288;
+
+  transition: 0.4s;
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+.photo:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.photo:nth-child(4) {
+  transform: rotate(2deg);
+}
+
+.photo:hover {
+  transform: translateY(-6px) rotate(0);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* =========================
+   7. Letter Section
+========================= */
+.letter-section {
+  padding: 85px 22px;
+  background: #f1e3e3;
+}
+
+.paper {
+  max-width: 760px;
+  min-height: 300px;
+  margin: auto;
+
+  padding: 45px clamp(22px, 6vw, 65px);
+
+  background: linear-gradient(#fffaf4, #f9f1df);
+  border: 1px solid #c6a25d66;
+
+  box-shadow: 0 18px 40px -22px #3b172288;
+}
+
+.paper p {
+  margin: 0;
+
+  font-size: 22px;
+  line-height: 2.2;
+
+  white-space: pre-wrap;
+}
+
+/* =========================
+   8. Reasons Cards
+========================= */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1000px;
+  margin: 50px auto;
+}
+
+.reason {
+  position: relative;
+  height: 260px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 14px;
+  perspective: 1000px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reason-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+/* قلب البطاقة */
+.reason.is-flipped .reason-inner {
+  transform: rotateY(180deg);
+}
+
+/* الوجهين */
+.reason .face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* الوجه الأمامي */
+.reason .face.front {
+  transform: rotateY(0deg);
+  background: linear-gradient(145deg, #702c3b, #3b1722);
+  color: #fffaf0;
+  border: 1px solid #c6a25d;
+  box-shadow: 0 12px 30px #3b172222;
+}
+
+.reason .face.front strong {
+  font-family: "Aref Ruqaa", serif;
+  font-size: 52px;
+  font-weight: 400;
+  color: #d4b56b;
+}
+
+.reason .face.front small {
+  margin-top: 12px;
+  color: #fff8ef;
+}
+
+/* الوجه الخلفي */
+.reason .face.back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #fffaf3, #f1e3e3);
+  color: #54252d;
+  border: 1px solid #c6a25d;
+  box-shadow: 0 12px 30px #3b172222;
+}
+
+.reason .face.back b {
+  font-family: "Aref Ruqaa", serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: #702c3b;
+  margin-bottom: 12px;
+}
+
+.reason .face.back span {
+  font-family: "Amiri", serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .reason {
+    height: 240px;
+  }
+}
+/* =========================
+   9. Celebration Section
+========================= */
+.celebration {
+  position: relative;
+  overflow: hidden;
+
+  padding: 100px 20px;
+
+  background: #f1e3e3;
+  text-align: center;
+}
+
+.celebration h2 {
+  margin: 15px auto;
+
+  color: #702c3b;
+  font-size: clamp(38px, 6vw, 72px);
+}
+
+.celebration > p:not(.eyebrow) {
+  font-size: 24px;
+  line-height: 1.8;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+
+  width: 7px;
+  height: 12px;
+
+  opacity: 0.9;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(700px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   10. Final Section
+========================= */
+.final {
+  padding: 95px 20px;
+
+  background: #3b1722;
+  color: #fff8ef;
+
+  text-align: center;
+}
+
+.dark h2 {
+  color: #fff8ef;
+}
+
+.date {
+  color: #d4b56b;
+  font-size: clamp(42px, 7vw, 75px);
+}
+
+.final > p {
+  font-size: 22px;
+  line-height: 1.8;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+
+  max-width: 650px;
+  margin: 35px auto;
+
+  direction: rtl;
+}
+
+.unit {
+  padding: 20px 5px;
+
+  border: 1px solid #c6a25d55;
+  border-radius: 10px;
+
+  background: #ffffff08;
+}
+
+.unit strong {
+  display: block;
+  color: #d4b56b;
+  font: 42px "Aref Ruqaa";
+}
+
+.unit span {
+  color: #ffffffb8;
+}
+
+.heart {
+  margin-top: 40px;
+  color: #c77b8c;
+  font-size: 30px;
+}
+
+.closing {
+  font-size: 30px !important;
+}
+
+.from {
+  color: #d4b56b;
+}
+
+/* =========================
+   11. Lightbox
+========================= */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: #160910ed;
+}
+
+.lightbox.show {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+
+  border: 0;
+  background: none;
+  color: white;
+
+  font-size: 42px;
+}
+
+/* =========================
+   12. Responsive Design
+========================= */
+@media (max-width: 750px) {
+  .photos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reason {
+    height: 245px;
+  }
+
+  .memories,
+  .reasons {
+    padding: 65px 18px;
+  }
+
+  .paper {
+    padding: 30px 22px;
+  }
+
+  .paper p {
+    font-size: 19px;
+  }
+
+  .countdown {
+    gap: 6px;
+  }
+
+  .unit strong {
+    font-size: 30px;
+  }
+}
+
+/* =========================
+   13. Reduced Motion
+========================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+    animation: none !important;
+    transition: none !important;
+  }
+}
